@@ -208,6 +208,8 @@
     document.getElementById('rd-inquire').textContent = r.stock === 'check' ? 'Check availability' : 'Request this rug';
     syncDialogButton();
     if (!dialog.open) dialog.showModal();
+    // Always start at the top so the whole rug is in view, not scrolled to the focused button.
+    dialog.scrollTop = 0;
   }
 
   function step(d) {
