@@ -35,7 +35,7 @@
       '<div class="rug-meta"><h3>' + r.ref + '</h3><button type="button" class="rug-add" data-ref="' + r.ref + '"></button></div>' +
       '<p class="rug-desc">' + esc(desc(r)) + '</p>' +
       '<p class="rug-sizes">' + esc(sizes(r)) + '</p>' +
-      '<p class="rug-loc' + (stock ? ' is-stock' : '') + '">' + (stock ? 'In stock · Ready to ship' : 'Made to order · 8–10 weeks') + '</p>' +
+      '<p class="rug-loc' + (stock ? ' is-stock' : '') + '">' + (stock ? 'In stock · Ready to ship' : 'Made to order · 8–14 weeks') + '</p>' +
     '</article>';
   }).join('');
   var cards = grid.children;
@@ -178,7 +178,7 @@
     dThumbs.innerHTML = imgs.map(function (src, k) {
       return '<button type="button" data-src="' + src + '" aria-current="' + (k === 0) + '" aria-label="' + (k === 0 ? 'Full rug' : 'Detail ' + k) + '"><img src="' + src + '" alt=""></button>';
     }).join('');
-    document.getElementById('rd-loc').textContent = stock ? 'In stock · Ready to ship' : 'Made to order · 8–10 weeks';
+    document.getElementById('rd-loc').textContent = stock ? 'In stock · Ready to ship' : 'Made to order · 8–14 weeks';
     document.getElementById('rd-ref').textContent = r.ref;
     var rows = [['Color', r.color], ['Construction', r.construction], ['Content', r.content]]
       .filter(function (x) { return x[1]; })
@@ -189,8 +189,8 @@
       }).join('<br>') + '</span></div>');
     document.getElementById('rd-specs').innerHTML = rows.join('');
     document.getElementById('rd-note').textContent = stock
-      ? 'In-stock pieces ship through our drop-ship program and are subject to prior sale. Once a size sells through, it is hand-knotted to order in India in 8–10 weeks. Sizes are approximate.'
-      : 'Hand-knotted to order by our artisans in India. Lead time is 8–10 weeks. Sizes are approximate.';
+      ? 'In-stock pieces ship through our drop-ship program and are subject to prior sale. Once a size sells through, it is hand-knotted to order in India in 8–14 weeks. Sizes are approximate.'
+      : 'Hand-knotted to order by our artisans in India. Lead time is 8–14 weeks. Sizes are approximate.';
     syncDialogButton();
     if (!dialog.open) dialog.showModal();
   }
