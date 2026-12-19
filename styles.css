@@ -734,8 +734,9 @@ h3.display { font-size: clamp(24px, 2.4vw, 36px); font-weight: 400; }
 .rug-desc { font-size: 15px; line-height: 1.45; color: var(--graphite); margin-top: 4px; }
 .rug-sizes { font-size: 15px; line-height: 1.45; margin-top: 2px; }
 .rug-loc { font-family: var(--sans-meta); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--graphite); margin-top: 8px; }
-.rug-loc.is-stock { color: var(--ink); display: flex; align-items: center; gap: 8px; }
-.rug-loc.is-stock::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: oklch(55% 0.09 150); }
+.rug-loc.is-ready, .rug-loc.is-check { color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.rug-loc.is-ready::before, .rug-loc.is-check::before { content: ""; flex: none; box-sizing: border-box; width: 6px; height: 6px; border-radius: 50%; border: 1px solid oklch(55% 0.09 150); }
+.rug-loc.is-ready::before { background: oklch(55% 0.09 150); }
 .rug-empty { text-align: center; padding: 40px 0 80px; color: var(--graphite); }
 .rug-empty .btn { margin-top: 20px; }
 .rug-disclaimer { font-size: 14px; color: var(--graphite); border-top: 1px solid var(--hairline); padding-top: 20px; }
@@ -781,7 +782,6 @@ h3.display { font-size: clamp(24px, 2.4vw, 36px); font-weight: 400; }
 .rd-spec { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 13px 0; border-top: 1px solid var(--hairline); font-size: 17px; }
 .rd-spec:last-child { border-bottom: 1px solid var(--hairline); }
 .rd-spec .label { font-family: var(--sans-meta); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--graphite); padding-top: 4px; }
-.rd-spec em { color: var(--graphite); }
 .rd-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .rd-note { font-size: 13px; color: var(--graphite); margin-top: 20px; }
 

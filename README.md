@@ -9,7 +9,7 @@ index.html        # Homepage
 trade.html        # Trade Program page
 collection.html   # Redirects to the collection section on index.html
 collection.js     # Collection grid, filters, shortlist, rug detail view
-rugs.js           # Rug data: one entry per design; [size, qty] = in stock, [size] = made to order
+rugs.js           # Rug data: one entry per design; stock "ready", "check" or left out (made to order)
 styles.css        # Shared styles
 assets/rugs/      # Rug photos extracted from the catalog
 ```

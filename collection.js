@@ -2,12 +2,24 @@
   var STD = ['6′ × 9′', '8′ × 10′', '9′ × 12′', '10′ × 14′', '12′ × 15′'];
   var KEY = 'fm-shortlist';
 
-  function inStock(r) { return r.sizes.some(function (s) { return s[1] > 0; }); }
+  var STATUS = {
+    ready: {
+      label: 'In stock · Ready to ship',
+      note: 'Ready to ship, subject to prior sale. Once it sells through, it is handmade to order in India in 8–14 weeks. Sizes are approximate.'
+    },
+    check: {
+      label: 'In stock · Check availability first',
+      note: 'In stock, but please check availability with us before you specify it. If it has sold, it can be handmade to order in India in 8–14 weeks. Sizes are approximate.'
+    },
+    mto: {
+      label: 'Made to order · 8–14 weeks',
+      note: 'Handmade to order by our artisans in India. Lead time is 8–14 weeks. Sizes are approximate.'
+    }
+  };
+  function status(r) { return r.stock || 'mto'; }
 
-  var all = window.RUGS || [];
-  var rugs = all.filter(inStock).concat(all.filter(function (r) { return !inStock(r); }));
-  var stockCount = rugs.filter(inStock).length;
-  document.querySelectorAll('[data-rug-count]').forEach(function (el) { el.textContent = rugs.length; });
+  var rugs = window.RUGS || [];
+  var stockCount = rugs.filter(function (r) { return r.stock; }).length;
   document.querySelectorAll('[data-stock-count]').forEach(function (el) { el.textContent = stockCount; });
 
   var grid = document.getElementById('rug-grid');
@@ -17,6 +29,7 @@
   var visible = [];
   var shortlist;
   try { shortlist = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { shortlist = []; }
+  shortlist = shortlist.filter(function (ref) { return rugs.some(function (r) { return r.ref === ref; }); });
 
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
@@ -24,10 +37,9 @@
     });
   }
   function desc(r) { return [r.color, r.content].filter(Boolean).join(' · '); }
-  function sizes(r) { return r.sizes.map(function (s) { return s[0]; }).join(' · '); }
+  function sizes(r) { return r.sizes.join(' · '); }
 
   grid.innerHTML = rugs.map(function (r, i) {
-    var stock = inStock(r);
     return '<article class="rug-card" data-i="' + i + '">' +
       '<button type="button" class="rug-open" aria-label="View ' + r.ref + '">' +
         '<span class="img-cell rug-img"><img src="' + r.img + '" alt="' + esc(r.ref + (r.color ? ', ' + r.color : '') + ' rug') + '" loading="lazy" decoding="async"></span>' +
@@ -35,7 +47,7 @@
       '<div class="rug-meta"><h3>' + r.ref + '</h3><button type="button" class="rug-add" data-ref="' + r.ref + '"></button></div>' +
       '<p class="rug-desc">' + esc(desc(r)) + '</p>' +
       '<p class="rug-sizes">' + esc(sizes(r)) + '</p>' +
-      '<p class="rug-loc' + (stock ? ' is-stock' : '') + '">' + (stock ? 'In stock · Ready to ship' : 'Made to order · 8–14 weeks') + '</p>' +
+      '<p class="rug-loc is-' + status(r) + '">' + STATUS[status(r)].label + '</p>' +
     '</article>';
   }).join('');
   var cards = grid.children;
@@ -45,10 +57,9 @@
   var empty = document.getElementById('rug-empty');
 
   function matches(r) {
-    if (state.avail === 'stock' && !inStock(r)) return false;
-    if (state.avail === 'mto' && inStock(r)) return false;
+    if (state.avail !== 'all' && state.avail !== status(r)) return false;
     if (state.size !== 'all' && !r.sizes.some(function (s) {
-      return state.size === 'other' ? STD.indexOf(s[0]) < 0 : s[0] === state.size;
+      return state.size === 'other' ? STD.indexOf(s) < 0 : s === state.size;
     })) return false;
     if (state.fiber !== 'all' && r.content.toLowerCase().indexOf(state.fiber) < 0) return false;
     if (state.q && (r.ref + ' ' + r.color + ' ' + r.content + ' ' + r.construction).toLowerCase().indexOf(state.q) < 0) return false;
@@ -67,6 +78,14 @@
       : 'Showing ' + visible.length + ' of ' + rugs.length + ' designs';
     empty.hidden = visible.length > 0;
   }
+
+  [['f-size', 'size'], ['f-fiber', 'fiber']].forEach(function (f) {
+    [].slice.call(document.getElementById(f[0]).options).forEach(function (o) {
+      state[f[1]] = o.value;
+      if (!rugs.some(matches)) o.remove();
+    });
+    state[f[1]] = 'all';
+  });
 
   var tabs = document.querySelectorAll('.loc-tabs button');
   tabs.forEach(function (b) {
@@ -88,7 +107,7 @@
     apply();
   });
 
-  var preset = (location.search.match(/[?&]avail=(stock|mto)\b/) || [])[1];
+  var preset = (location.search.match(/[?&]avail=(ready|check)\b/) || [])[1];
   if (preset) {
     state.avail = preset;
     tabs.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.avail === preset); });
@@ -124,7 +143,7 @@
       slCta.textContent = 'Request pricing for ' + n;
     } else {
       slLabel.textContent = 'To the trade';
-      slRefs.textContent = 'Hand-knotted and hand-tufted designs';
+      slRefs.textContent = 'Hand-knotted designs';
       slCta.textContent = 'Request trade pricing';
     }
     slClear.hidden = !n;
@@ -171,26 +190,22 @@
   function openRug(i) {
     current = i;
     var r = rugs[i];
-    var stock = inStock(r);
     var imgs = [r.img].concat(r.details);
     dImg.src = r.img;
     dImg.alt = r.ref + (r.color ? ', ' + r.color : '') + ' rug';
     dThumbs.innerHTML = imgs.map(function (src, k) {
       return '<button type="button" data-src="' + src + '" aria-current="' + (k === 0) + '" aria-label="' + (k === 0 ? 'Full rug' : 'Detail ' + k) + '"><img src="' + src + '" alt=""></button>';
     }).join('');
-    document.getElementById('rd-loc').textContent = stock ? 'In stock · Ready to ship' : 'Made to order · 8–14 weeks';
+    document.getElementById('rd-loc').textContent = STATUS[status(r)].label;
     document.getElementById('rd-ref').textContent = r.ref;
     var rows = [['Color', r.color], ['Construction', r.construction], ['Content', r.content]]
       .filter(function (x) { return x[1]; })
       .map(function (x) { return '<div class="rd-spec"><span class="label">' + x[0] + '</span><span>' + esc(x[1]) + '</span></div>'; });
     rows.push('<div class="rd-spec"><span class="label">' + (r.sizes.length > 1 ? 'Sizes' : 'Size') + '</span><span>' +
-      r.sizes.map(function (s) {
-        return esc(s[0]) + (stock ? ' <em>· ' + (s[1] > 0 ? s[1] + ' in stock' : 'made to order') + '</em>' : '');
-      }).join('<br>') + '</span></div>');
+      r.sizes.map(esc).join('<br>') + '</span></div>');
     document.getElementById('rd-specs').innerHTML = rows.join('');
-    document.getElementById('rd-note').textContent = stock
-      ? 'In-stock pieces ship through our drop-ship program and are subject to prior sale. Once a size sells through, it is hand-knotted to order in India in 8–14 weeks. Sizes are approximate.'
-      : 'Handmade to order by our artisans in India. Lead time is 8–14 weeks. Sizes are approximate.';
+    document.getElementById('rd-note').textContent = STATUS[status(r)].note;
+    document.getElementById('rd-inquire').textContent = r.stock === 'check' ? 'Check availability' : 'Request this rug';
     syncDialogButton();
     if (!dialog.open) dialog.showModal();
   }
