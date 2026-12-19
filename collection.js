@@ -5,15 +5,15 @@
   var STATUS = {
     ready: {
       label: 'In stock · Ready to ship',
-      note: 'Ready to ship, subject to prior sale. Once it sells through, it is handmade to order in India in 8–14 weeks. Sizes are approximate.'
+      note: 'Ready to ship, subject to prior sale. Once it sells through, it is handmade to order in 8–14 weeks. Sizes are approximate.'
     },
     check: {
       label: 'In stock · Check availability first',
-      note: 'In stock, but please check availability with us before you specify it. If it has sold, it can be handmade to order in India in 8–14 weeks. Sizes are approximate.'
+      note: 'In stock, but please check availability with us before you specify it. If it has sold, it can be handmade to order in 8–14 weeks. Sizes are approximate.'
     },
     mto: {
       label: 'Made to order · 8–14 weeks',
-      note: 'Handmade to order by our artisans in India. Lead time is 8–14 weeks. Sizes are approximate.'
+      note: 'Handmade to order by our artisans. Lead time is 8–14 weeks. Sizes are approximate.'
     }
   };
   function status(r) { return r.stock || 'mto'; }
