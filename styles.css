@@ -341,28 +341,32 @@ h3.display { font-size: clamp(24px, 2.4vw, 36px); font-weight: 400; }
   align-items: center;
 }
 .craft-image { aspect-ratio: 5/6; }
-.craft-steps {
+.craft-paths {
   margin-top: 56px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
+  grid-template-columns: 1fr 1fr;
   border-top: 1px solid var(--hairline);
   padding-top: 48px;
 }
+.craft-path { display: flex; flex-direction: column; align-items: flex-start; padding-right: clamp(32px, 5vw, 80px); }
+.craft-path + .craft-path { border-left: 1px solid var(--hairline); padding-left: clamp(32px, 5vw, 80px); padding-right: 0; }
+.craft-path h3 { font-family: var(--serif-display); font-size: clamp(28px, 2.6vw, 36px); font-weight: 400; line-height: 1.2; margin-bottom: 32px; }
+.craft-path ol { list-style: none; padding: 0; margin: 0 0 36px; display: grid; gap: 28px; }
+.craft-path .btn { margin-top: auto; }
+.craft-step { display: grid; grid-template-columns: 56px 1fr; }
 .craft-step .num {
   font-family: var(--serif-display);
   font-style: italic;
   font-size: 36px;
   font-weight: 300;
+  line-height: 1;
   color: var(--clay);
-  margin-bottom: 16px;
-  display: block;
 }
 .craft-step h4 {
   font-family: var(--serif-display);
   font-size: 22px;
   font-weight: 400;
-  margin-bottom: 12px;
+  margin-bottom: 6px;
 }
 .craft-step p {
   font-size: 15px;
@@ -541,7 +545,6 @@ h3.display { font-size: clamp(24px, 2.4vw, 36px); font-weight: 400; }
   .nav-bar { grid-template-columns: 1fr; justify-items: center; }
   .story-grid, .craft-grid, .contact-grid { grid-template-columns: 1fr; }
   .collection-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; row-gap: 40px; }
-  .craft-steps { grid-template-columns: repeat(2, 1fr); gap: 24px; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 56px; }
   .footer-brand { grid-column: 1 / -1; }
   .field-row { grid-template-columns: 1fr; }
@@ -555,7 +558,10 @@ h3.display { font-size: clamp(24px, 2.4vw, 36px); font-weight: 400; }
 }
 @media (max-width: 600px) {
   .collection-grid { grid-template-columns: 1fr; row-gap: 32px; }
-  .craft-steps { grid-template-columns: 1fr; gap: 28px; padding-top: 32px; margin-top: 40px; }
+  .craft-paths { grid-template-columns: 1fr; padding-top: 32px; margin-top: 40px; }
+  .craft-path { padding: 0; }
+  .craft-path + .craft-path { border-left: 0; border-top: 1px solid var(--hairline); padding: 40px 0 0; margin-top: 40px; }
+  .craft-path .btn { width: 100%; text-align: center; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-brand { grid-column: auto; }
 }

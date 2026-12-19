@@ -86,27 +86,25 @@
 <section class="section craft" id="process" data-screen-label="How It Works" style="padding-top: clamp(64px, 8vw, 120px); padding-bottom: clamp(64px, 8vw, 120px);">
   <div class="container">
     <p class="eyebrow">How It Works</p>
-    <h2 class="display" style="margin-top: 20px;"><em>From shortlist to install.</em></h2>
-    <div class="craft-steps">
-      <div class="craft-step">
-        <span class="num">01</span>
-        <h4>Shortlist</h4>
-        <p>Browse the full collection below and add every rug the project needs.</p>
+    <h2 class="display" style="margin-top: 20px;"><em>Two ways to order.</em></h2>
+    <div class="craft-paths">
+      <div class="craft-path">
+        <h3>Choose from our collection</h3>
+        <ol>
+          <li class="craft-step"><span class="num">01</span><div><h4>Pick your rugs</h4><p>Shortlist the ones you like from our in-stock rugs and available designs.</p></div></li>
+          <li class="craft-step"><span class="num">02</span><div><h4>Send your shortlist</h4><p>We confirm availability, timing and trade pricing within two business days.</p></div></li>
+          <li class="craft-step"><span class="num">03</span><div><h4>Get your rugs</h4><p>Ready-to-ship rugs ship from stock. Made-to-order rugs are handmade in India in 8–14 weeks.</p></div></li>
+        </ol>
+        <a href="#collection" class="btn">Browse the collection</a>
       </div>
-      <div class="craft-step">
-        <span class="num">02</span>
-        <h4>Send</h4>
-        <p>Submit your shortlist with the project details. One request covers the whole home.</p>
-      </div>
-      <div class="craft-step">
-        <span class="num">03</span>
-        <h4>Confirm</h4>
-        <p>We confirm availability, timing and trade pricing within two business days.</p>
-      </div>
-      <div class="craft-step">
-        <span class="num">04</span>
-        <h4>Deliver</h4>
-        <p>Ready-to-ship rugs ship from stock. Made-to-order rugs are handmade in India in 8–14 weeks.</p>
+      <div class="craft-path">
+        <h3>Design a custom rug</h3>
+        <ol>
+          <li class="craft-step"><span class="num">01</span><div><h4>Send your inspiration</h4><p>Share images of the design you want, along with your colors and fibers.</p></div></li>
+          <li class="craft-step"><span class="num">02</span><div><h4>Get a rendering</h4><p>We send you back a rendering of your rug, so you can see the design first.</p></div></li>
+          <li class="craft-step"><span class="num">03</span><div><h4>Place your order</h4><p>Once you approve the rendering, our artisans make your rug by hand.</p></div></li>
+        </ol>
+        <a href="#contact" class="btn" data-custom-start>Start a custom rug</a>
       </div>
     </div>
   </div>
@@ -183,7 +181,7 @@
           <div><dt>Review the rendering</dt><dd>We send you a rendering of your rug. Once you approve it, our artisans make it by hand.</dd></div>
         </dl>
         <div class="trade-actions">
-          <a href="#contact" class="btn btn-solid" id="custom-start">Start a custom rug</a>
+          <a href="#contact" class="btn btn-solid" data-custom-start>Start a custom rug</a>
         </div>
       </div>
       <div class="story-image img-cell">
@@ -373,10 +371,12 @@
       if (tags) sessionStorage.setItem('fm-source', tags);
       else tags = sessionStorage.getItem('fm-source') || '';
     } catch (e) {}
-    document.getElementById('custom-start').addEventListener('click', function() {
-      var m = document.getElementById('message');
-      if (!m.value.trim()) m.value = 'Custom rug request\nDesign idea: \nSize: \nColors: \nFibers (wool, silk, jute, etc.): ';
-      m.style.height = m.scrollHeight + 4 + 'px';
+    document.querySelectorAll('[data-custom-start]').forEach(function(a) {
+      a.addEventListener('click', function() {
+        var m = document.getElementById('message');
+        if (!m.value.trim()) m.value = 'Custom rug request\nDesign idea: \nSize: \nColors: \nFibers (wool, silk, jute, etc.): ';
+        m.style.height = m.scrollHeight + 4 + 'px';
+      });
     });
     var src = document.getElementById('lead-source');
     if (src) src.value = tags || document.referrer || 'direct';
