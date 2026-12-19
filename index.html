@@ -34,6 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script src="pixel.js"></script>
 </head>
 <body data-screen-label="Trade Landing">
 
@@ -401,6 +402,7 @@
     }
     form.addEventListener('submit', function() {
       try {
+        sessionStorage.removeItem('fm-lead-tracked');
         sessionStorage.setItem('fm-lead', JSON.stringify({
           name: (form.elements['First Name'].value + ' ' + form.elements['Last Name'].value).trim(),
           email: form.elements['email'].value
@@ -411,6 +413,18 @@
       form.hidden = true;
       document.getElementById('form-sent').hidden = false;
       try { localStorage.removeItem('fm-shortlist'); } catch (e) {}
+      // Count the inquiry once in Meta, even if the thank-you page is reloaded.
+      try {
+        if (sessionStorage.getItem('fm-lead') && !sessionStorage.getItem('fm-lead-tracked')) {
+          window.fmTrack('Lead', { content_name: 'Trade inquiry' });
+          sessionStorage.setItem('fm-lead-tracked', '1');
+        }
+      } catch (e) {}
+      window.addEventListener('message', function(e) {
+        if (e.origin === 'https://calendly.com' && e.data && e.data.event === 'calendly.event_scheduled') {
+          window.fmTrack('Schedule', { content_name: 'Call with Kinga' });
+        }
+      });
       if (BOOKING_URL) {
         var lead = {};
         try { lead = JSON.parse(sessionStorage.getItem('fm-lead') || '{}'); } catch (e) {}
