@@ -124,7 +124,7 @@
       slCta.textContent = 'Request pricing for ' + n;
     } else {
       slLabel.textContent = 'To the trade';
-      slRefs.textContent = rugs.length + ' hand-knotted designs';
+      slRefs.textContent = 'Hand-knotted and hand-tufted designs';
       slCta.textContent = 'Request trade pricing';
     }
     slClear.hidden = !n;
@@ -190,7 +190,7 @@
     document.getElementById('rd-specs').innerHTML = rows.join('');
     document.getElementById('rd-note').textContent = stock
       ? 'In-stock pieces ship through our drop-ship program and are subject to prior sale. Once a size sells through, it is hand-knotted to order in India in 8–14 weeks. Sizes are approximate.'
-      : 'Hand-knotted to order by our artisans in India. Lead time is 8–14 weeks. Sizes are approximate.';
+      : 'Handmade to order by our artisans in India. Lead time is 8–14 weeks. Sizes are approximate.';
     syncDialogButton();
     if (!dialog.open) dialog.showModal();
   }
