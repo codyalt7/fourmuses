@@ -48,6 +48,7 @@
     </label>
     <nav class="nav-right">
       <a href="#collection">The Collection</a>
+      <a href="#custom">Custom Rugs</a>
       <a href="trade.html">Trade Program</a>
       <a href="#process">How It Works</a>
       <a href="#about">About</a>
@@ -167,6 +168,31 @@
   </div>
 </section>
 
+<!-- CUSTOM RUGS -->
+<section class="section" id="custom" data-screen-label="Custom Rugs">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-text">
+        <p class="eyebrow">Custom Rugs</p>
+        <h2 class="display"><em>Send the inspiration.<br/>We'll render the rug.</em></h2>
+        <p class="lede">We make a lot of custom rugs. Tell us what you have in mind, and you'll see a rendering of the design before we make it.</p>
+        <dl class="trade-list">
+          <div><dt>Share your inspiration</dt><dd>Photos, a sketch, a fabric, another rug you like. Send anything that shows the direction.</dd></div>
+          <div><dt>Pick your colors</dt><dd>Tell us which colors you want in the rug. Paint names and fabric photos help.</dd></div>
+          <div><dt>Choose your fibers</dt><dd>Wool, silk, jute and others, on their own or blended.</dd></div>
+          <div><dt>Review the rendering</dt><dd>We send you a rendering of your rug. Once you approve it, our artisans make it by hand.</dd></div>
+        </dl>
+        <div class="trade-actions">
+          <a href="#contact" class="btn btn-solid" id="custom-start">Start a custom rug</a>
+        </div>
+      </div>
+      <div class="story-image img-cell">
+        <img src="detail-large-5.jpg" alt="Close-up of undyed natural yarn" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ABOUT -->
 <section class="section craft" id="about" data-screen-label="About">
   <div class="container">
@@ -251,7 +277,7 @@
         <div class="field"><label for="refs">Rugs you're interested in</label><input id="refs" name="Reference Numbers" type="text" placeholder="e.g. NY-049, NY-183 (or use the shortlist)"></div>
         <div class="field"><label for="message">Project details</label><textarea id="message" name="Message" placeholder="Rooms, sizes, palette, install date. Anything helps."></textarea></div>
         <div class="field">
-          <label for="attachment">Attach a floor plan or mood board <span style="text-transform: none; letter-spacing: 0;">(optional)</span></label>
+          <label for="attachment">Attach inspiration, a floor plan or mood board <span style="text-transform: none; letter-spacing: 0;">(optional)</span></label>
           <input id="attachment" name="Attachment" type="file" accept="image/*,.heic,.heif,.pdf" class="file-input">
         </div>
         <div><button type="submit" class="btn btn-solid">Request Trade Pricing</button></div>
@@ -274,7 +300,7 @@
       </div>
       <div class="footer-col"><h5>Collection</h5><ul>
         <li><a href="#collection">The Collection</a></li>
-        <li><a href="#contact">Custom Rugs</a></li>
+        <li><a href="#custom">Custom Rugs</a></li>
       </ul></div>
       <div class="footer-col"><h5>Trade</h5><ul>
         <li><a href="trade.html">Trade Program</a></li>
@@ -347,6 +373,11 @@
       if (tags) sessionStorage.setItem('fm-source', tags);
       else tags = sessionStorage.getItem('fm-source') || '';
     } catch (e) {}
+    document.getElementById('custom-start').addEventListener('click', function() {
+      var m = document.getElementById('message');
+      if (!m.value.trim()) m.value = 'Custom rug request\nDesign idea: \nSize: \nColors: \nFibers (wool, silk, jute, etc.): ';
+      m.style.height = m.scrollHeight + 4 + 'px';
+    });
     var src = document.getElementById('lead-source');
     if (src) src.value = tags || document.referrer || 'direct';
   })();

@@ -579,7 +579,7 @@ h3.display { font-size: clamp(24px, 2.4vw, 36px); font-weight: 400; }
 }
 /* Section paddings tighter on mobile */
 @media (max-width: 600px) {
-  .section { padding: 64px 0; }
+  .section { padding: 64px 0; scroll-margin-top: 40px; }
   .bundle-tier .pct { font-size: 72px; }
   .bundle-tier { padding: 40px 24px; }
 }
@@ -588,7 +588,7 @@ h3.display { font-size: clamp(24px, 2.4vw, 36px); font-weight: 400; }
 .mobile-nav-toggle { display: none; }
 .hamburger { display: none; }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .nav-bar {
     grid-template-columns: 1fr auto !important;
     justify-items: stretch !important;
@@ -677,6 +677,12 @@ h3.display { font-size: clamp(24px, 2.4vw, 36px); font-weight: 400; }
 }
 
 /* ---------- Trade landing ---------- */
+@media (min-width: 1001px) {
+  .nav-right a { white-space: nowrap; }
+}
+@media (min-width: 1001px) and (max-width: 1180px) {
+  .nav-right { gap: 20px; letter-spacing: 0.1em; }
+}
 .nav-right .nav-cta { border: 1px solid var(--ink); padding: 11px 18px; transition: background 0.2s, color 0.2s; }
 .nav-right .nav-cta:hover { background: var(--ink); color: var(--ivory) !important; opacity: 1; }
 
