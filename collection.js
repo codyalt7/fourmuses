@@ -6,6 +6,10 @@
 
   var all = window.RUGS || [];
   var rugs = all.filter(inStock).concat(all.filter(function (r) { return !inStock(r); }));
+  var stockCount = rugs.filter(inStock).length;
+  document.querySelectorAll('[data-rug-count]').forEach(function (el) { el.textContent = rugs.length; });
+  document.querySelectorAll('[data-stock-count]').forEach(function (el) { el.textContent = stockCount; });
+
   var grid = document.getElementById('rug-grid');
   if (!grid) return;
 
@@ -21,10 +25,6 @@
   }
   function desc(r) { return [r.color, r.content].filter(Boolean).join(' · '); }
   function sizes(r) { return r.sizes.map(function (s) { return s[0]; }).join(' · '); }
-
-  var stockCount = rugs.filter(inStock).length;
-  document.querySelectorAll('[data-rug-count]').forEach(function (el) { el.textContent = rugs.length; });
-  document.querySelectorAll('[data-stock-count]').forEach(function (el) { el.textContent = stockCount; });
 
   grid.innerHTML = rugs.map(function (r, i) {
     var stock = inStock(r);

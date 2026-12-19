@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trade Program — Four Muses</title>
+<meta name="description" content="The Four Muses trade program for interior designers: trade pricing, made-to-order rugs in 8–14 weeks, select pieces in stock, and one request for every room." />
+<meta name="theme-color" content="#F5EFE6" />
+<link rel="canonical" href="https://fourmusescollections.com/trade.html" />
+
+<!-- Favicons -->
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Four Muses" />
+<meta property="og:title" content="Trade Program — Four Muses" />
+<meta property="og:description" content="The Four Muses trade program for interior designers: trade pricing, made-to-order rugs in 8–14 weeks, select pieces in stock, and one request for every room." />
+<meta property="og:url" content="https://fourmusescollections.com/trade.html" />
+<meta property="og:image" content="https://fourmusescollections.com/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-screen-label="Trade Program">
+
+<header class="site-header">
+  <div class="nav-bar">
+    <a href="index.html" class="brand">
+      <img src="four-muses-logo.png" alt="Four Muses" class="brand-logo" />
+    </a>
+    <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Open menu" />
+    <label for="mobile-nav-toggle" class="hamburger" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </label>
+    <nav class="nav-right">
+      <a href="index.html#collection">The Collection</a>
+      <a href="trade.html">Trade Program</a>
+      <a href="index.html#process">How It Works</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact" class="nav-cta">Request Trade Pricing</a>
+    </nav>
+  </div>
+</header>
+
+<!-- TRADE PROGRAM -->
+<section class="section trade-page" id="trade" data-screen-label="Trade Program">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-text">
+        <p class="eyebrow">The Trade Program</p>
+        <h1 class="display"><em>Built for designers<br/>furnishing whole homes.</em></h1>
+        <p class="lede">Specify the living room, the dining room and every bedroom from one collection, in one request. Every design is hand-knotted to order, and select pieces are in stock for projects that can't wait.</p>
+        <dl class="trade-list">
+          <div><dt>Made to order</dt><dd>Every design is hand-knotted to order by our artisans in India, with an 8–14 week lead time.</dd></div>
+          <div><dt>Select pieces in stock</dt><dd><span data-stock-count>23</span> traditional designs are in stock now and ship through our drop-ship program. When a size sells through, it's made to order.</dd></div>
+          <div><dt>Trade pricing</dt><dd>Pricing for interior designers and home-furnishing firms. Request it with your first inquiry.</dd></div>
+          <div><dt>One request, every room</dt><dd>Shortlist every rug the project needs and send it as a single request.</dd></div>
+        </dl>
+        <div class="trade-actions">
+          <a href="index.html#contact" class="btn btn-solid">Request trade pricing</a>
+          <a href="index.html#collection" class="btn">Browse the collection</a>
+        </div>
+      </div>
+      <div class="story-image img-cell" style="aspect-ratio: 4/5;">
+        <img src="story-image.jpeg" alt="Hand-knotted ivory rug grounding a serene minimalist interior" style="object-position: center 92%; transform: scale(1.5); transform-origin: center 92%;" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="four-muses-logo.png" alt="Four Muses">
+        <p>Hand-knotted rugs, made to order and supplied to the trade. West Palm Beach, Florida.</p>
+      </div>
+      <div class="footer-col"><h5>Collection</h5><ul>
+        <li><a href="index.html#collection">The Collection</a></li>
+        <li><a href="index.html#contact">Custom Rugs</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Trade</h5><ul>
+        <li><a href="trade.html">Trade Program</a></li>
+        <li><a href="index.html#process">How It Works</a></li>
+        <li><a href="index.html#about">About</a></li>
+      </ul></div>
+      <div class="footer-col"><h5>Contact Us</h5><ul>
+        <li><a href="mailto:info@fourmusescollections.com">info@<br>fourmusescollections.com</a></li>
+        <li><a href="https://instagram.com/fourmuses" target="_blank" rel="noopener">Instagram&nbsp;@fourmuses</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Four Muses Collections</span>
+      <span>Hand-knotted · Made to Order · To the Trade</span>
+    </div>
+  </div>
+</footer>
+
+<script src="rugs.js" defer></script>
+<script src="collection.js" defer></script>
+<script>
+  (function() {
+    var t = document.getElementById('mobile-nav-toggle');
+    document.querySelectorAll('.nav-right a').forEach(function(a) {
+      a.addEventListener('click', function() { t.checked = false; });
+    });
+    try { if (location.search) sessionStorage.setItem('fm-source', location.search.slice(1)); } catch (e) {}
+  })();
+</script>
+
+</body>
+</html>

@@ -6,6 +6,7 @@ Static HTML site for fourmusescollections.com.
 
 ```
 index.html        # Homepage
+trade.html        # Trade Program page
 collection.html   # Redirects to the collection section on index.html
 collection.js     # Collection grid, filters, shortlist, rug detail view
 rugs.js           # Rug data: one entry per design; [size, qty] = in stock, [size] = made to order

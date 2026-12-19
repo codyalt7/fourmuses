@@ -48,7 +48,7 @@
     </label>
     <nav class="nav-right">
       <a href="#collection">The Collection</a>
-      <a href="#trade">Trade Program</a>
+      <a href="trade.html">Trade Program</a>
       <a href="#process">How It Works</a>
       <a href="#about">About</a>
       <a href="#contact" class="nav-cta">Request Trade Pricing</a>
@@ -80,28 +80,6 @@
     <div class="stat"><span class="n">Trade</span><span class="l">Pricing for designers</span></div>
   </div>
 </div>
-
-<!-- TRADE PROGRAM -->
-<section class="section" id="trade" data-screen-label="Trade Program">
-  <div class="container">
-    <div class="story-grid">
-      <div class="story-text">
-        <p class="eyebrow">The Trade Program</p>
-        <h2 class="display"><em>Built for designers<br/>furnishing whole homes.</em></h2>
-        <p class="lede">Specify the living room, the dining room and every bedroom from one collection, in one request. Every design is hand-knotted to order, and select pieces are in stock for projects that can't wait.</p>
-        <dl class="trade-list">
-          <div><dt>Made to order</dt><dd>Every design is hand-knotted to order by our artisans in India, with an 8–14 week lead time.</dd></div>
-          <div><dt>Select pieces in stock</dt><dd><span data-stock-count>23</span> traditional designs are in stock now and ship through our drop-ship program. When a size sells through, it's made to order.</dd></div>
-          <div><dt>Trade pricing</dt><dd>Pricing for interior designers and home-furnishing firms. Request it with your first inquiry.</dd></div>
-          <div><dt>One request, every room</dt><dd>Shortlist every rug the project needs and send it as a single request.</dd></div>
-        </dl>
-      </div>
-      <div class="story-image img-cell" style="aspect-ratio: 4/5;">
-        <img src="story-image.jpeg" alt="Hand-knotted ivory rug grounding a serene minimalist interior" style="object-position: center 92%; transform: scale(1.5); transform-origin: center 92%;" />
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- HOW IT WORKS -->
 <section class="section craft" id="process" data-screen-label="How It Works" style="padding-top: clamp(64px, 8vw, 120px); padding-bottom: clamp(64px, 8vw, 120px);">
@@ -299,7 +277,7 @@
         <li><a href="#contact">Custom Rugs</a></li>
       </ul></div>
       <div class="footer-col"><h5>Trade</h5><ul>
-        <li><a href="#trade">Trade Program</a></li>
+        <li><a href="trade.html">Trade Program</a></li>
         <li><a href="#process">How It Works</a></li>
         <li><a href="#about">About</a></li>
       </ul></div>
@@ -364,8 +342,13 @@
       document.getElementById('form-sent').hidden = false;
       try { localStorage.removeItem('fm-shortlist'); } catch (e) {}
     }
+    var tags = /[?&]sent=1/.test(location.search) ? '' : location.search.slice(1);
+    try {
+      if (tags) sessionStorage.setItem('fm-source', tags);
+      else tags = sessionStorage.getItem('fm-source') || '';
+    } catch (e) {}
     var src = document.getElementById('lead-source');
-    if (src) src.value = location.search.slice(1) || document.referrer || 'direct';
+    if (src) src.value = tags || document.referrer || 'direct';
   })();
 </script>
 

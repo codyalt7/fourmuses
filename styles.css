@@ -701,6 +701,10 @@ h3.display { font-size: clamp(24px, 2.4vw, 36px); font-weight: 400; }
 .trade-list dt { font-family: var(--serif-display); font-size: 21px; line-height: 1.3; }
 .trade-list dd { color: var(--graphite); font-size: 16px; }
 
+.trade-page { padding-top: clamp(48px, 6vw, 96px); }
+.trade-page .story-text h1 { font-size: clamp(38px, 5vw, 72px); margin-bottom: 32px; }
+.trade-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+
 .col-head { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 40px; }
 .col-note { color: var(--graphite); max-width: 46ch; }
 
@@ -812,5 +816,5 @@ h3.display { font-size: clamp(24px, 2.4vw, 36px); font-weight: 400; }
   .shortlist-actions { flex: 1; }
   .shortlist-bar .btn-solid { flex: 1; text-align: center; padding: 14px 12px; }
   .loc-tabs button { font-size: 10px; letter-spacing: 0.1em; }
-  .rd-actions .btn { flex: 1 1 100%; text-align: center; }
+  .rd-actions .btn, .trade-actions .btn { flex: 1 1 100%; text-align: center; }
 }
