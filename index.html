@@ -245,7 +245,7 @@
       <form class="contact-form" id="contact-form" action="https://formsubmit.co/kinga@fourmusescollections.com" method="POST" enctype="multipart/form-data">
         <input type="hidden" name="_subject" value="New trade inquiry from fourmusescollections.com" />
         <input type="hidden" name="_next" value="https://fourmusescollections.com/?sent=1#contact" />
-        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_captcha" value="false" id="captcha-off" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="Lead Source" id="lead-source" />
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
@@ -300,6 +300,13 @@
         <p class="eyebrow">Inquiry received</p>
         <h3 class="display"><em>Thank you.</em></h3>
         <p>We'll confirm availability, timing and trade pricing within two business days.</p>
+        <div class="book-call" id="book-call" hidden>
+          <p class="eyebrow" style="margin-top: 40px;">Skip the wait</p>
+          <h3 class="display"><em>Book a call with Kinga.</em></h3>
+          <p>Pick a time that suits you and Kinga will walk through your project, sizes and trade pricing.</p>
+          <div class="book-call-embed" id="book-call-embed" hidden></div>
+          <a class="btn btn-solid" id="book-call-link" href="#" target="_blank" rel="noopener">Choose a time</a>
+        </div>
       </div>
     </div>
   </div>
@@ -371,16 +378,56 @@
 <script src="collection.js" defer></script>
 <script>
   (function() {
+    // Kinga's booking page (Calendly, Cal.com, Google Calendar appointment page...).
+    // Leave empty to hide the "Book a call" step.
+    var BOOKING_URL = '';
+
     var t = document.getElementById('mobile-nav-toggle');
     if (t) {
       document.querySelectorAll('.nav-right a').forEach(function(a) {
         a.addEventListener('click', function() { t.checked = false; });
       });
     }
+    var form = document.getElementById('contact-form');
+    if (BOOKING_URL) {
+      var auto = document.createElement('input');
+      auto.type = 'hidden';
+      auto.name = '_autoresponse';
+      auto.value = 'Thank you for reaching out to Four Muses Collections. We received your inquiry and will confirm availability, timing and trade pricing within two business days.\n\nWant to talk sooner? Book a call with Kinga here: ' + BOOKING_URL;
+      form.appendChild(auto);
+      // FormSubmit only sends the auto-reply email when its captcha step is on.
+      var off = document.getElementById('captcha-off');
+      if (off) off.remove();
+    }
+    form.addEventListener('submit', function() {
+      try {
+        sessionStorage.setItem('fm-lead', JSON.stringify({
+          name: (form.elements['First Name'].value + ' ' + form.elements['Last Name'].value).trim(),
+          email: form.elements['email'].value
+        }));
+      } catch (e) {}
+    });
     if (/[?&]sent=1/.test(location.search)) {
-      document.getElementById('contact-form').hidden = true;
+      form.hidden = true;
       document.getElementById('form-sent').hidden = false;
       try { localStorage.removeItem('fm-shortlist'); } catch (e) {}
+      if (BOOKING_URL) {
+        var lead = {};
+        try { lead = JSON.parse(sessionStorage.getItem('fm-lead') || '{}'); } catch (e) {}
+        var url = BOOKING_URL + (BOOKING_URL.indexOf('?') < 0 ? '?' : '&') +
+          'name=' + encodeURIComponent(lead.name || '') + '&email=' + encodeURIComponent(lead.email || '');
+        document.getElementById('book-call').hidden = false;
+        document.getElementById('book-call-link').href = url;
+        if (/calendly\.com/.test(BOOKING_URL)) {
+          var embed = document.getElementById('book-call-embed');
+          var f = document.createElement('iframe');
+          f.src = url + '&embed_type=Inline&embed_domain=' + location.hostname + '&hide_gdpr_banner=1';
+          f.title = 'Book a call with Kinga';
+          f.loading = 'lazy';
+          embed.appendChild(f);
+          embed.hidden = false;
+        }
+      }
     }
     var tags = /[?&]sent=1/.test(location.search) ? '' : location.search.slice(1);
     try {
