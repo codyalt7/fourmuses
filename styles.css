@@ -814,7 +814,9 @@ h3.display { font-size: clamp(24px, 2.4vw, 36px); font-weight: 400; }
   .loc-tabs button { flex: 1; padding: 12px 6px; }
   .rug-grid { grid-template-columns: repeat(2, 1fr); gap: 36px 12px; }
   .rug-dialog[open] { grid-template-columns: 1fr; overflow-y: auto; }
-  .rd-main img { max-height: 52vh; }
+  .rug-dialog { max-height: 92dvh; }
+  .rd-media { padding-top: 64px; }
+  .rd-main img { max-height: 52vh; max-height: 60svh; }
   .rd-info { max-height: none; overflow: visible; padding: 24px; }
   #rd-close { position: absolute; top: 10px; right: 10px; background: var(--ivory); padding: 10px 12px; z-index: 2; }
 }
@@ -835,5 +837,11 @@ h3.display { font-size: clamp(24px, 2.4vw, 36px); font-weight: 400; }
   .shortlist-bar .btn-solid { flex: 1; text-align: center; padding: 14px 12px; }
   .loc-tabs button { font-size: 10px; letter-spacing: 0.1em; }
   .rd-actions .btn, .trade-actions .btn { flex: 1 1 100%; text-align: center; }
+  /* Rug detail: full screen on phones so the rug gets the whole width */
+  .rug-dialog { width: 100%; height: 100%; max-height: 100%; max-height: 100dvh; height: 100dvh; margin: 0; }
+  .rug-dialog[open] { display: block; }
+  .rd-media { padding: 60px 16px 16px; }
+  .rd-main img { width: 100%; height: auto; max-height: 68svh; }
+  #rd-close { position: fixed; top: 10px; right: 10px; }
   #contact-form button[type="submit"] { width: 100%; }
 }
