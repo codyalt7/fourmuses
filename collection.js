@@ -143,7 +143,7 @@
       slCta.textContent = 'Request pricing for ' + n;
     } else {
       slLabel.textContent = 'To the trade';
-      slRefs.textContent = 'Hand-knotted designs';
+      slRefs.textContent = 'Hand-woven designs';
       slCta.textContent = 'Request trade pricing';
     }
     slClear.hidden = !n;
