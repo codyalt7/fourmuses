@@ -166,6 +166,23 @@
   </div>
 </section>
 
+<!-- HOW OUR RUGS ARE MADE -->
+<section class="section craft" id="making" data-screen-label="How Our Rugs Are Made" style="padding-top: clamp(64px, 8vw, 120px); padding-bottom: clamp(64px, 8vw, 120px);">
+  <div class="container">
+    <div class="col-head">
+      <div>
+        <p class="eyebrow">How Our Rugs Are Made</p>
+        <h2 class="display" style="margin-top: 20px;"><em>Made by hand,<br/>start to finish.</em></h2>
+      </div>
+      <p class="col-note">Filmed inside our mills, where artisans weave, knot, shear, trim and stitch our rugs by hand.</p>
+    </div>
+    <video class="making-video" id="making-video" muted loop playsinline controls controlslist="nodownload noremoteplayback" disablepictureinpicture preload="none" poster="assets/video/how-our-rugs-are-made.jpg" aria-label="Artisans knotting, stitching and trimming rugs by hand">
+      <source src="assets/video/how-our-rugs-are-made-square.mp4" type="video/mp4" media="(max-width: 600px)">
+      <source src="assets/video/how-our-rugs-are-made.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
 <!-- CUSTOM RUGS -->
 <section class="section" id="custom" data-screen-label="Custom Rugs">
   <div class="container">
@@ -378,6 +395,13 @@
         m.style.height = m.scrollHeight + 4 + 'px';
       });
     });
+    var v = document.getElementById('making-video');
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      new IntersectionObserver(function(entries) {
+        if (entries[entries.length - 1].isIntersecting) v.play().catch(function() {});
+        else v.pause();
+      }, { threshold: 0.35 }).observe(v);
+    }
     var src = document.getElementById('lead-source');
     if (src) src.value = tags || document.referrer || 'direct';
   })();
