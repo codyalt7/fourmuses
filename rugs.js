@@ -8,5 +8,6 @@ window.RUGS = [
   {"ref":"NY-068","stock":"check","color":"Camel","construction":"Hand Knotted","content":"Wool","sizes":["8′ × 10′"],"img":"assets/rugs/ny-068.jpg","details":["assets/rugs/ny-068-d1.jpg"]},
   {"ref":"NY-011","stock":"check","color":"Ivory","construction":"Hand Knotted","content":"Wool, Silk","sizes":["8′1″ × 10′"],"img":"assets/rugs/ny-011.jpg","details":["assets/rugs/ny-011-d1.jpg"]},
   {"ref":"NY-083","stock":"check","color":"Natural","construction":"Hand Knotted","content":"Wool","sizes":["8′ × 10′"],"img":"assets/rugs/ny-083.jpg","details":["assets/rugs/ny-083-d1.jpg"]},
-  {"ref":"NY-140","stock":"check","color":"Beige","construction":"Hand Knotted","content":"Wool","sizes":["8′ × 10′"],"img":"assets/rugs/ny-140.jpg","details":["assets/rugs/ny-140-d1.jpg"]}
+  {"ref":"NY-140","stock":"check","color":"Beige","construction":"Hand Knotted","content":"Wool","sizes":["8′ × 10′"],"img":"assets/rugs/ny-140.jpg","details":["assets/rugs/ny-140-d1.jpg"]},
+  {"ref":"NY-250","stock":"check","color":"Ivory/Charcoal","construction":"","content":"","sizes":[],"img":"assets/rugs/ny-250.jpg","details":["assets/rugs/ny-250-d1.jpg","assets/rugs/ny-250-d2.jpg"]}
 ];

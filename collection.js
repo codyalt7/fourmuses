@@ -37,7 +37,7 @@
     });
   }
   function desc(r) { return [r.color, r.content].filter(Boolean).join(' · '); }
-  function sizes(r) { return r.sizes.join(' · '); }
+  function sizes(r) { return r.sizes.join(' · ') || 'Size on request'; }
 
   grid.innerHTML = rugs.map(function (r, i) {
     return '<article class="rug-card" data-i="' + i + '">' +
@@ -202,7 +202,7 @@
       .filter(function (x) { return x[1]; })
       .map(function (x) { return '<div class="rd-spec"><span class="label">' + x[0] + '</span><span>' + esc(x[1]) + '</span></div>'; });
     rows.push('<div class="rd-spec"><span class="label">' + (r.sizes.length > 1 ? 'Sizes' : 'Size') + '</span><span>' +
-      r.sizes.map(esc).join('<br>') + '</span></div>');
+      (r.sizes.map(esc).join('<br>') || 'On request') + '</span></div>');
     document.getElementById('rd-specs').innerHTML = rows.join('');
     document.getElementById('rd-note').textContent = STATUS[status(r)].note;
     document.getElementById('rd-inquire').textContent = r.stock === 'check' ? 'Check availability' : 'Request this rug';
