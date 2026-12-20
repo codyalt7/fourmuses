@@ -391,44 +391,25 @@
       });
     }
     var form = document.getElementById('contact-form');
-    if (BOOKING_URL) {
-      var auto = document.createElement('input');
-      auto.type = 'hidden';
-      auto.name = '_autoresponse';
-      auto.value = 'Thank you for reaching out to Four Muses Collections. We received your inquiry and will confirm availability, timing and trade pricing within two business days.\n\nWant to talk sooner? Book a call with Kinga here: ' + BOOKING_URL;
-      form.appendChild(auto);
-      // FormSubmit only sends the auto-reply email when its captcha step is on.
-      var off = document.getElementById('captcha-off');
-      if (off) off.remove();
-    }
-    form.addEventListener('submit', function() {
-      try {
-        sessionStorage.removeItem('fm-lead-tracked');
-        sessionStorage.setItem('fm-lead', JSON.stringify({
-          name: (form.elements['First Name'].value + ' ' + form.elements['Last Name'].value).trim(),
-          email: form.elements['email'].value
-        }));
-      } catch (e) {}
-    });
-    if (/[?&]sent=1/.test(location.search)) {
+    var track = function(event, data) { if (window.fmTrack) window.fmTrack(event, data); };
+
+    function showSent(lead) {
       form.hidden = true;
       document.getElementById('form-sent').hidden = false;
       try { localStorage.removeItem('fm-shortlist'); } catch (e) {}
       // Count the inquiry once in Meta, even if the thank-you page is reloaded.
       try {
-        if (sessionStorage.getItem('fm-lead') && !sessionStorage.getItem('fm-lead-tracked')) {
-          window.fmTrack('Lead', { content_name: 'Trade inquiry' });
+        if (!sessionStorage.getItem('fm-lead-tracked')) {
+          track('Lead', { content_name: 'Trade inquiry' });
           sessionStorage.setItem('fm-lead-tracked', '1');
         }
-      } catch (e) {}
+      } catch (e) { track('Lead', { content_name: 'Trade inquiry' }); }
       window.addEventListener('message', function(e) {
         if (e.origin === 'https://calendly.com' && e.data && e.data.event === 'calendly.event_scheduled') {
-          window.fmTrack('Schedule', { content_name: 'Call with Kinga' });
+          track('Schedule', { content_name: 'Call with Kinga' });
         }
       });
       if (BOOKING_URL) {
-        var lead = {};
-        try { lead = JSON.parse(sessionStorage.getItem('fm-lead') || '{}'); } catch (e) {}
         var url = BOOKING_URL + (BOOKING_URL.indexOf('?') < 0 ? '?' : '&') +
           'name=' + encodeURIComponent(lead.name || '') + '&email=' + encodeURIComponent(lead.email || '');
         document.getElementById('book-call').hidden = false;
@@ -443,6 +424,43 @@
           embed.hidden = false;
         }
       }
+    }
+
+    // Send the inquiry in the background so the visitor stays on our page,
+    // sees the thank-you and booking step, and Meta records the Lead.
+    // If the background send fails, fall back to a normal form post.
+    form.addEventListener('submit', function(ev) {
+      var lead = {
+        name: (form.elements['First Name'].value + ' ' + form.elements['Last Name'].value).trim(),
+        email: form.elements['email'].value
+      };
+      try {
+        sessionStorage.removeItem('fm-lead-tracked');
+        sessionStorage.setItem('fm-lead', JSON.stringify(lead));
+      } catch (e) {}
+      if (!window.fetch || !window.FormData) return;
+      ev.preventDefault();
+      var btn = form.querySelector('button[type=submit]');
+      var label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }
+      }).then(function(r) { return r.json(); }).then(function(data) {
+        if (String(data.success) !== 'true') throw new Error(data.message || 'not sent');
+        showSent(lead);
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      }).catch(function() {
+        btn.disabled = false;
+        btn.textContent = label;
+        form.submit();
+      });
+    });
+
+    if (/[?&]sent=1/.test(location.search)) {
+      var saved = {};
+      try { saved = JSON.parse(sessionStorage.getItem('fm-lead') || '{}'); } catch (e) {}
+      showSent(saved);
     }
     var tags = /[?&]sent=1/.test(location.search) ? '' : location.search.slice(1);
     try {
