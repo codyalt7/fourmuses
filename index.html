@@ -446,7 +446,7 @@
       // normal way so the inquiry isn't lost.
       var data = new FormData(form);
       showSent(lead);
-      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('form-sent').scrollIntoView({ behavior: 'smooth', block: 'center' });
       fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
         method: 'POST', body: data, headers: { Accept: 'application/json' }
       }).then(function(r) {
