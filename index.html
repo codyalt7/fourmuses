@@ -440,19 +440,18 @@
       } catch (e) {}
       if (!window.fetch || !window.FormData) return;
       ev.preventDefault();
-      var btn = form.querySelector('button[type=submit]');
-      var label = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = 'Sending…';
+      // FormSubmit can take a long time to answer, though it delivers the
+      // email. Show the thank-you straight away and let the send finish in
+      // the background. Only if the send fails outright, post the form the
+      // normal way so the inquiry isn't lost.
+      var data = new FormData(form);
+      showSent(lead);
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
       fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-        method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }
-      }).then(function(r) { return r.json(); }).then(function(data) {
-        if (String(data.success) !== 'true') throw new Error(data.message || 'not sent');
-        showSent(lead);
-        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        method: 'POST', body: data, headers: { Accept: 'application/json' }
+      }).then(function(r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
       }).catch(function() {
-        btn.disabled = false;
-        btn.textContent = label;
         form.submit();
       });
     });
