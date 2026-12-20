@@ -94,7 +94,7 @@
         <h3>Choose from our collection</h3>
         <ol>
           <li class="craft-step"><span class="num">01</span><div><h4>Pick your rugs</h4><p>Shortlist the ones you like from our in-stock rugs and available designs.</p></div></li>
-          <li class="craft-step"><span class="num">02</span><div><h4>Send your shortlist</h4><p>We confirm availability, timing and pricing within two business days.</p></div></li>
+          <li class="craft-step"><span class="num">02</span><div><h4>Send your shortlist</h4><p>We confirm availability, timing and pricing within 24 hours.</p></div></li>
           <li class="craft-step"><span class="num">03</span><div><h4>Get your rugs</h4><p>Ready-to-ship rugs ship from stock. Made-to-order rugs are handmade in 8–14 weeks.</p></div></li>
         </ol>
         <a href="#collection" class="btn">Browse the collection</a>
@@ -236,7 +236,7 @@
       <div class="contact-info">
         <p class="eyebrow">Request Trade Pricing</p>
         <h2 class="display"><em>Tell us about<br/>the project.</em></h2>
-        <p class="lede" style="margin-top: 24px;">Send your shortlist and a few details about the home. We'll confirm availability, timing and trade pricing within two business days.</p>
+        <p class="lede" style="margin-top: 24px;">Send your shortlist and a few details about the home. We'll be in touch within 24 hours to confirm availability, timing and trade pricing.</p>
 
         <div style="margin-top: 40px;">
           <div class="contact-detail"><span class="label">Studio</span><span class="value">West Palm Beach, Florida</span></div>
@@ -301,7 +301,7 @@
       <div class="form-sent" id="form-sent" hidden>
         <p class="eyebrow">Inquiry received</p>
         <h3 class="display"><em>Thank you.</em></h3>
-        <p>We'll confirm availability, timing and trade pricing within two business days.</p>
+        <p>Your inquiry is with Kinga. She'll be in touch within 24 hours to confirm availability, timing and trade pricing.</p>
         <div class="book-call" id="book-call" hidden>
           <p class="eyebrow" style="margin-top: 40px;">Skip the wait</p>
           <h3 class="display"><em>Book a call with Kinga.</em></h3>
@@ -440,19 +440,18 @@
       } catch (e) {}
       if (!window.fetch || !window.FormData) return;
       ev.preventDefault();
-      var btn = form.querySelector('button[type=submit]');
-      var label = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = 'Sending…';
+      // FormSubmit can take a long time to answer, though it delivers the
+      // email. Show the thank-you straight away and let the send finish in
+      // the background. Only if the send fails outright, post the form the
+      // normal way so the inquiry isn't lost.
+      var data = new FormData(form);
+      showSent(lead);
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
       fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-        method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }
-      }).then(function(r) { return r.json(); }).then(function(data) {
-        if (String(data.success) !== 'true') throw new Error(data.message || 'not sent');
-        showSent(lead);
-        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        method: 'POST', body: data, headers: { Accept: 'application/json' }
+      }).then(function(r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
       }).catch(function() {
-        btn.disabled = false;
-        btn.textContent = label;
         form.submit();
       });
     });
