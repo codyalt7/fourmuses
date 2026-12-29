@@ -442,19 +442,74 @@
       ev.preventDefault();
       // FormSubmit can take a long time to answer, though it delivers the
       // email. Show the thank-you straight away and let the send finish in
-      // the background. Only if the send fails outright, post the form the
-      // normal way so the inquiry isn't lost.
+      // the background, even if the visitor closes the page.
       var data = new FormData(form);
       showSent(lead);
       document.getElementById('form-sent').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-        method: 'POST', body: data, headers: { Accept: 'application/json' }
-      }).then(function(r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-      }).catch(function() {
-        form.submit();
-      });
+      sendInquiry(data);
     });
+
+    function sendInquiry(data) {
+      var url = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+      var file = form.elements['Attachment'].files[0];
+      var bytes = file ? file.size : 0;
+      data.forEach(function(v) {
+        bytes += 300 + (typeof v === 'string' ? new Blob([v]).size : 0);
+      });
+
+      // FormSubmit can answer 200 and still say {"success":"false"}.
+      function refused(text) { return /"success"\s*:\s*"?false/.test(text); }
+
+      // Not confirmed: post the form the normal way so the inquiry isn't lost.
+      // The first try may still have arrived, so the note flags a possible repeat.
+      function resend() {
+        var note = document.createElement('input');
+        note.type = 'hidden';
+        note.name = 'Note';
+        note.value = 'Sent again because the first try was not confirmed. You may have this inquiry twice.';
+        form.appendChild(note);
+        form.submit();
+      }
+
+      // keepalive lets the browser finish sending after the page is closed.
+      // Browsers cap it at 64 KB, so it covers everything but larger files.
+      if (bytes < 60000) {
+        fetch(url, { method: 'POST', body: data, headers: { Accept: 'application/json' }, keepalive: true })
+          .then(function(r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.text().catch(function() { return ''; });
+          })
+          .then(function(text) { if (refused(text)) throw new Error('Refused'); })
+          .catch(resend);
+        return;
+      }
+
+      // Larger attachment: if the visitor leaves before it has uploaded, send
+      // the written details on their own so Kinga can still reply.
+      var uploaded = false, finished = false;
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', url);
+      xhr.setRequestHeader('Accept', 'application/json');
+      xhr.upload.onload = function() { uploaded = true; };
+      xhr.onload = function() {
+        if (finished) return;
+        finished = true;
+        if (xhr.status < 200 || xhr.status > 299 || refused(xhr.responseText)) resend();
+      };
+      xhr.onerror = function() {
+        if (finished) return;
+        finished = true;
+        resend();
+      };
+      window.addEventListener('pagehide', function() {
+        if (uploaded || finished) return;
+        finished = true;
+        data.delete('Attachment');
+        data.append('Note', 'They attached a file (' + file.name + ') but left before it finished uploading. Ask them to email it.');
+        fetch(url, { method: 'POST', body: data, headers: { Accept: 'application/json' }, keepalive: true }).catch(function() {});
+      });
+      xhr.send(data);
+    }
 
     if (/[?&]sent=1/.test(location.search)) {
       var saved = {};
